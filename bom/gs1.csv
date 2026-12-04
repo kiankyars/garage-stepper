@@ -1,0 +1,18 @@
+tier,subsystem,item,qty,unit_usd,price_status,source,notes
+core,light engine,TI DLPDLCR230NPEVM (DLP230NP 960x540 at 5.4 um),1,358.80,quoted,https://www.digikey.com.au/en/products/detail/texas-instruments/DLPDLCR230NPEVM/13531286,TI list $299 (https://www.ti.com/tool/DLPDLCR230NPEVM); ~12 wk lead at DigiKey
+core,frame + Z + XY,Used upright microscope stand: mechanical stage with coaxial XY knobs + coarse/fine focus,1,150,estimate,eBay / lab surplus,$100-250 used; finite 160 mm stands (Olympus CH, Nikon Alphaphot/Labophot, AO, Leitz SM) are cheapest
+core,projection,10x/0.25 plan objective (160 mm finite DIN),1,60,estimate,often included with the stand,Edmund 10X DIN plan is $159 (Hacker Fab's): https://www.edmundoptics.com/p/10x-din-plan-commercial-grade-objective/5386/
+core,beamsplitter,20 mm non-polarizing beamsplitter cube (10:90 or 50:50; visible),1,30,estimate,AliExpress / eBay,The head's pocket is set by CUBE in cad/parts.py; Thorlabs BS013 (25.4 mm) is $259.21
+core,camera,Raspberry Pi HQ Camera (IMX477; lens and C-mount removed),1,55,quoted,https://www.raspberrypi.com/products/raspberry-pi-high-quality-camera/,
+core,compute,Raspberry Pi 4 (4 GB) + USB-C PSU + 32 GB microSD,1,75,estimate,raspberrypi.com resellers,TI documents the EVM with a Pi 4 (DPI); a laptop works for HDMI engines + USB cameras
+core,motion,Arduino Uno (clone) + CNC Shield v3 + 3x TMC2209,1,30,estimate,AliExpress / Amazon,GRBL 1.1; FluidNC on an ESP32 also works
+core,motion,NEMA 17 stepper motor,3,12,estimate,AliExpress / Amazon,
+core,motion,GT2 belt (closed loops or 1 m) + 3x 20T pulleys,1,15,estimate,AliExpress / Amazon,60T knob pulleys are printed (cad/parts.py)
+core,power,12-24 V 5 A power supply,1,15,estimate,AliExpress / Amazon,
+core,printed parts,PETG filament (~150 g) for head + shims + pulleys + brackets,1,5,estimate,,
+core,hardware,"M3/M4 screws, set screw, CSI + USB cables",1,20,estimate,,
+core,cooling,40 mm 5 V fan on the light engine (keeps the DMD <30 C),1,5,estimate,,TI DLPA052
+upgrade,exposure LED,Luminus SST-10-UV G405 (1 mm2 die; 405 nm; ~930 mW),2,5.40,quoted,https://www.lcsc.com/product-detail/C6496958.html,for the blue-LED swap; 0 in stock when checked; alternative 410 nm 3 W star $28.80 (LEDSupply)
+upgrade,field (v1.1),Thorlabs AC254-150-A achromat + infinity 10x/0.25 plan (AmScope PA10X-INF),1,172.33,quoted,https://www.thorlabs.com/item/AC254-150-A,$95.34 lens + $76.99 objective (https://reach.dog/shop/amscope/products/pa10x-inf-v300); 7.5x; a 100 mm lens gives 5x
+alternative,light engine,TI DLPDLCR2000EVM (DLP2000 640x360 at 7.56 um) instead of the 230NP,1,99,quoted,https://www.ti.com/tool/DLPDLCR2000EVM,budget build: subtract the 230NP line
+alternative,light engine,TI DLP3010EVM-LC (DLP3010 1280x720; native; triggers),1,838.95,quoted,https://www.ti.com/tool/DLP3010EVM-LC,orderable on TI.com; 1.8x GS-1's field

@@ -1,0 +1,16 @@
+# First layer: nothing on the wafer yet, so the wafer frame = the stage frame.
+#   uv run stepper run examples/job_layer1.toml --rig rig.toml --calibration calibration.json
+
+[layer]
+builtin = "layer1"           # or: gds = "chip.gds"  cell = "TOP"  gds_layer = 1
+dose_mj_cm2 = 180.0          # from your focus-exposure matrix (docs/06-process.md)
+irradiance_mw_cm2 = 60.0     # measured at the wafer, exposure channel at the frame value 1.0
+align = false
+
+[grid]                       # dies, centred where the stage is parked at job start
+nx = 4
+ny = 3
+pitch_x_um = 520.0
+pitch_y_um = 300.0
+die_w_um = 400.0
+die_h_um = 220.0

@@ -1,0 +1,16 @@
+# Second layer: aligned to the marks printed by layer 1.
+#   uv run stepper run examples/job_layer2.toml --rig rig.toml --calibration calibration.json
+
+[layer]
+builtin = "layer2"           # or: gds = "chip.gds"  cell = "TOP"  gds_layer = 1
+dose_mj_cm2 = 180.0          # from your focus-exposure matrix (docs/06-process.md)
+irradiance_mw_cm2 = 60.0     # measured at the wafer, exposure channel at the frame value 1.0
+align = true            # global + per-die alignment to the layer-1 marks
+
+[grid]                       # dies, centred where the stage is parked at job start
+nx = 4
+ny = 3
+pitch_x_um = 520.0
+pitch_y_um = 300.0
+die_w_um = 400.0
+die_h_um = 220.0

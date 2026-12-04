@@ -1,0 +1,32 @@
+# Real hardware. Copy to ./rig.toml and edit.
+
+[stage]                      # any GRBL 1.1 / FluidNC / grblHAL controller
+port = "/dev/tty.usbserial-1410"
+feed_mm_min = 300.0
+z_feed_mm_min = 30.0
+approach_um = 30.0           # every axis approaches its target from the - side
+settle_s = 0.3
+
+[projector]                  # the light engine, as an extended HDMI/DPI display
+shape = [540, 960]           # DMD rows, cols (DLP230NP; DLP2000 = [360, 640])
+input_scale = 1              # 2 if the engine pixel-shifts and wants 1080p input
+screen_x = 1920              # x offset of the engine's display in the desktop
+screen_y = 0
+expose_channel = "blue"      # the LED you swapped to 405 nm (or stock 455 nm blue)
+align_channel = "red"        # never exposes positive resist
+align_gain = 0.6
+
+[camera]                     # Raspberry Pi HQ camera, lens and mount removed
+kind = "picamera2"
+size = [2028, 1520]          # 2x2-binned full sensor: 0.31 um/px at the wafer (10x)
+exposure_us = 20000          # locked: no auto-exposure, no auto-white-balance
+gain = 1.0
+channel = "red"
+average = 2
+
+# A USB/UVC camera instead:
+# [camera]
+# kind = "opencv"
+# index = 0
+# exposure = -6              # units depend on the driver
+# channel = "red"
