@@ -6,11 +6,6 @@ first tool of a home semiconductor fab, and it's built in public.
 It aims to match the [Hacker Fab](https://docs.hackerfab.org) ~$3k stepper on
 resolution, beat it on overlay, and cost about 3.5x less.
 
-> **Not EUV.** Hacker Fab's stepper, and this one, expose with ~405 nm near-UV light
-> through a microscope objective. EUV is 13.5 nm light in $100M+ ASML machines. 405 nm
-> DMD projection is the right physics for a garage: ~1 µm features, enough for
-> real transistors.
-
 <p align="center">
   <img src="docs/figures/demo_die.png" width="720" alt="Simulated two-layer die: layer 2 aligned onto a reloaded, rotated layer 1">
 </p>
@@ -83,8 +78,3 @@ docs/          design docs and figures
 content/       YouTube / X plan
 examples/      rig.toml and two-layer job files
 ```
-
-## License
-
-MIT. Hacker Fab's work is credited throughout. This project builds on their open
-design, docs and paper.
